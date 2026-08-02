@@ -1,0 +1,171 @@
+---
+/** Scene 02 — OBJECT DATA. An industrial specification sheet. */
+
+const rows: { field: string; value: string }[] = [
+  { field: 'Designation', value: 'Mamalimo' },
+  { field: 'Classification', value: 'Kalamnejad' },
+  { field: 'Orbital Period', value: 'One Earth year' },
+  { field: 'Surface', value: 'Family HEAD!' },
+  { field: 'Atmosphere', value: 'Thin, warm, unusually clear' },
+  { field: 'Luminosity', value: 'Low, constant' },
+  { field: 'First Observed', value: '~2019' }
+];
+---
+
+<section
+  class="objectdata scene"
+  id="object-data"
+  data-scene="object-data"
+  aria-labelledby="object-data-title"
+>
+  <div class="shell">
+    <div class="grid">
+      <div class="objectdata__index scene__index" data-reveal>
+        <p class="label label--faint">02</p>
+        <span class="rule-tick" aria-hidden="true"></span>
+      </div>
+
+      <div class="objectdata__panel" data-reveal="rise">
+        <header class="objectdata__head">
+          <h2 class="label" id="object-data-title">Object Data</h2>
+          <p class="label label--faint">Sheet 01 / 01</p>
+        </header>
+
+        <dl class="objectdata__table">
+          {
+            rows.map((row, i) => (
+              <div class="objectdata__row">
+                <dt class="label label--faint">{row.field}</dt>
+                <dd class="data objectdata__value">{row.value}</dd>
+                <span class="objectdata__num data" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+            ))
+          }
+        </dl>
+
+        <footer class="objectdata__foot">
+          <p class="data">Catalogue entry verified</p>
+          <p class="data">02.08.2026</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .objectdata__index {
+    grid-column: 2 / 6;
+    align-self: start;
+  }
+
+  /* Panel occupies columns 7–12. The left half stays deliberately empty
+     for the planet to sit in. */
+  .objectdata__panel {
+    grid-column: 7 / 13;
+    border-top: var(--hairline) solid var(--ink);
+  }
+
+  .objectdata__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--s-24);
+    padding-block: var(--s-16);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .objectdata__head .label {
+    color: var(--ink);
+  }
+
+  .objectdata__table {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Field / value / row number. Alignment carries the design. */
+  .objectdata__row {
+    display: grid;
+    grid-template-columns: 10.5rem 1fr 2.5rem;
+    align-items: baseline;
+    column-gap: var(--s-24);
+    padding-block: var(--s-16);
+    border-bottom: var(--hairline) solid var(--rule);
+  }
+
+  .objectdata__row dt {
+    padding-top: 2px;
+  }
+
+  .objectdata__value {
+    color: var(--ink);
+    font-size: 14px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Accent 2 of 4: the surface reading, the one human joke in the sheet. */
+  .objectdata__row:nth-child(4) .objectdata__value {
+    color: var(--accent);
+  }
+
+  .objectdata__num {
+    color: var(--ink-faint);
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .objectdata__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-24);
+    padding-top: var(--s-16);
+    color: var(--ink-faint);
+  }
+
+  .objectdata__foot .data {
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1023px) {
+    .objectdata__panel {
+      grid-column: 6 / 13;
+    }
+
+    .objectdata__row {
+      grid-template-columns: 8.5rem 1fr 2rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .objectdata__index {
+      grid-column: 1 / 7;
+      margin-bottom: var(--s-40);
+    }
+
+    .objectdata__panel {
+      grid-column: 1 / 7;
+    }
+
+    .objectdata__row {
+      grid-template-columns: 1fr 2rem;
+      row-gap: var(--s-8);
+    }
+
+    .objectdata__row dt {
+      grid-column: 1;
+    }
+
+    .objectdata__value {
+      grid-column: 1;
+    }
+
+    .objectdata__num {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+  }
+</style>

@@ -1,0 +1,239 @@
+---
+/**
+ * The only planet in the document.
+ * A flat, lithographic object: directional light, a soft terminator,
+ * faint surface irregularity, one slow rotation (~96s).
+ * Stage positions are driven by [data-planet-stage] on <html>.
+ */
+---
+
+<div class="planet" data-planet aria-hidden="true">
+  <div class="planet__orbitmark"></div>
+  <svg class="planet__body" viewBox="0 0 400 400" fill="none">
+    <defs>
+      <!--
+        Terminator, separated into three flat plates instead of a gradient.
+        Light falls from the upper left; each plate is the disc minus an
+        offset circle, so the shadow steps toward the lower-right limb
+        the way a lithographic separation would print it.
+      -->
+      <mask id="pl-term-1" maskUnits="userSpaceOnUse">
+        <circle cx="200" cy="200" r="146" fill="#fff" />
+        <circle cx="132" cy="132" r="150" fill="#000" />
+      </mask>
+      <mask id="pl-term-2" maskUnits="userSpaceOnUse">
+        <circle cx="200" cy="200" r="146" fill="#fff" />
+        <circle cx="156" cy="156" r="150" fill="#000" />
+      </mask>
+      <mask id="pl-term-3" maskUnits="userSpaceOnUse">
+        <circle cx="200" cy="200" r="146" fill="#fff" />
+        <circle cx="179" cy="179" r="150" fill="#000" />
+      </mask>
+
+      <clipPath id="pl-disc">
+        <circle cx="200" cy="200" r="146" />
+      </clipPath>
+    </defs>
+
+    <!-- Registration ring: the instrument's reticle. -->
+    <g class="planet__reticle">
+      <circle cx="200" cy="200" r="176" stroke="var(--rule)" stroke-width="1" />
+      <path d="M200 8v34M200 358v34M8 200h34M358 200h34" stroke="var(--rule)" stroke-width="1" />
+    </g>
+
+    <!-- Disc edge -->
+    <circle cx="200" cy="200" r="146" stroke="var(--ink)" stroke-width="1" stroke-opacity="0.5" />
+
+    <g clip-path="url(#pl-disc)">
+      <!-- Base body -->
+      <circle cx="200" cy="200" r="146" fill="#191C20" />
+
+      <!-- Rotating lithographic surface: engraved latitudes + faint irregularity -->
+      <g class="planet__surface">
+        <g stroke="var(--ink)" stroke-width="0.75" stroke-opacity="0.16">
+          <path d="M54 152h292" />
+          <path d="M54 200h292" />
+          <path d="M54 248h292" />
+        </g>
+        <g stroke="var(--ink)" stroke-width="0.5" stroke-opacity="0.1">
+          <path d="M54 128h292" />
+          <path d="M54 176h292" />
+          <path d="M54 224h292" />
+          <path d="M54 272h292" />
+        </g>
+        <!-- Terrain: three quiet regions, drawn by hand, never generated -->
+        <g fill="var(--ink)" fill-opacity="0.07">
+          <path d="M96 168c26-14 58-10 84 2s52 8 74-6c-8 26-34 40-66 40-34 0-72-12-92-36z" />
+          <path d="M132 258c30-10 62-6 92 8-22 16-58 20-86 10-12-4-14-12-6-18z" />
+          <ellipse cx="268" cy="146" rx="30" ry="15" />
+        </g>
+        <!-- Craters: two only, aligned to the light -->
+        <g stroke="var(--ink)" stroke-width="0.75" stroke-opacity="0.14" fill="none">
+          <circle cx="164" cy="212" r="17" />
+          <circle cx="242" cy="184" r="10" />
+        </g>
+      </g>
+
+      <!-- Terminator plates, fixed to the light source. Three flat steps. -->
+      <g>
+        <circle cx="200" cy="200" r="146" fill="#0F1113" fill-opacity="0.3" mask="url(#pl-term-1)" />
+        <circle cx="200" cy="200" r="146" fill="#0F1113" fill-opacity="0.34" mask="url(#pl-term-2)" />
+        <circle cx="200" cy="200" r="146" fill="#0F1113" fill-opacity="0.4" mask="url(#pl-term-3)" />
+      </g>
+
+      <!-- The lit crescent: a single plate of returned light, upper left. -->
+      <circle cx="164" cy="164" r="118" fill="var(--ink)" fill-opacity="0.05" />
+
+      <!-- Limb: a single hairline of returned light -->
+      <path
+        d="M200 54a146 146 0 0 0-103 249"
+        stroke="var(--ink)"
+        stroke-width="1"
+        stroke-opacity="0.34"
+      />
+    </g>
+
+    <!-- Accent 1 of 4: the measured centre of the object -->
+    <circle class="planet__core" cx="200" cy="200" r="2" fill="var(--accent)" />
+  </svg>
+</div>
+
+<style>
+  .planet {
+    position: fixed;
+    z-index: 1;
+    pointer-events: none;
+    width: clamp(280px, 34vw, 460px);
+    aspect-ratio: 1;
+    top: 50%;
+    left: 50%;
+    translate: var(--pl-x, -50%) var(--pl-y, -50%);
+    opacity: var(--pl-opacity, 1);
+    transition:
+      translate 1100ms var(--ease),
+      opacity 900ms var(--ease);
+    will-change: translate, opacity;
+  }
+
+  .planet__body {
+    width: 100%;
+    height: 100%;
+  }
+
+  .planet__surface {
+    transform-origin: 200px 200px;
+    animation: planet-rotate 96s linear infinite;
+  }
+
+  @keyframes planet-rotate {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .planet__reticle {
+    opacity: var(--pl-reticle, 0.9);
+    transition: opacity 900ms var(--ease);
+  }
+
+  .planet__core {
+    opacity: var(--pl-core, 0);
+    transition: opacity 1100ms var(--ease);
+  }
+
+  /* ----------------------------------------------------------------------
+     STAGES — one object, five positions.
+     Arrival: right of the large type, high.
+     Object data: left, beside the specification panel.
+     Constellation: far left, receding through opacity into the empty space.
+     Gravity: right, present as the mass that bends the text.
+     Signal: centred, resolved.
+     -------------------------------------------------------------------- */
+
+  :global(html[data-planet-stage='arrival']) .planet {
+    --pl-x: 18%;
+    --pl-y: -62%;
+    --pl-opacity: 1;
+  }
+
+  :global(html[data-planet-stage='object-data']) .planet {
+    --pl-x: -128%;
+    --pl-y: -46%;
+    --pl-opacity: 0.62;
+    --pl-reticle: 0.55;
+  }
+
+  :global(html[data-planet-stage='constellation']) .planet {
+    --pl-x: -152%;
+    --pl-y: -14%;
+    --pl-opacity: 0.28;
+    --pl-reticle: 0.2;
+  }
+
+  :global(html[data-planet-stage='gravity']) .planet {
+    --pl-x: 34%;
+    --pl-y: -44%;
+    --pl-opacity: 0.95;
+    --pl-reticle: 0.4;
+  }
+
+  :global(html[data-planet-stage='signal']) .planet {
+    --pl-x: -50%;
+    --pl-y: -54%;
+    --pl-opacity: 1;
+    --pl-reticle: 0.75;
+  }
+
+  /* Resolves with the final full stop. */
+  :global(html[data-planet-resolved]) .planet {
+    --pl-core: 1;
+    --pl-reticle: 1;
+  }
+
+  @media (max-width: 1023px) {
+    .planet {
+      width: clamp(240px, 56vw, 340px);
+    }
+
+    :global(html[data-planet-stage='arrival']) .planet {
+      --pl-x: 6%;
+      --pl-y: -78%;
+    }
+
+    :global(html[data-planet-stage='object-data']) .planet {
+      --pl-x: -92%;
+      --pl-y: -20%;
+      --pl-opacity: 0.3;
+    }
+
+    :global(html[data-planet-stage='constellation']) .planet {
+      --pl-x: -104%;
+      --pl-y: 8%;
+      --pl-opacity: 0.2;
+    }
+
+    :global(html[data-planet-stage='gravity']) .planet {
+      --pl-x: 12%;
+      --pl-y: -84%;
+      --pl-opacity: 0.42;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .planet {
+      transition: none;
+    }
+
+    .planet__surface {
+      animation: none;
+    }
+
+    .planet__core,
+    .planet__reticle {
+      transition: none;
+    }
+  }
+</style>

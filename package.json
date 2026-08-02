@@ -1,0 +1,19 @@
+{
+  "name": "mamalimo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Small Planet Named Mamalimo — an observation log for Elham Mirzapour",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "astro": "^5.2.5",
+    "typescript": "^5.7.3"
+  }
+}

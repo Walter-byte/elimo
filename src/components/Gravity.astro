@@ -1,0 +1,116 @@
+---
+/** Scene 04 — GRAVITY. Influence, not biography. */
+---
+
+<section class="gravity scene" id="gravity" data-scene="gravity" aria-labelledby="gravity-title">
+  <div class="shell">
+    <div class="grid">
+      <div class="gravity__index scene__index" data-reveal>
+        <p class="label label--faint">04</p>
+        <span class="rule-tick" aria-hidden="true"></span>
+      </div>
+
+      <header class="gravity__head" data-reveal>
+        <h2 class="label" id="gravity-title">Gravity</h2>
+      </header>
+
+      <div class="gravity__body">
+        <p class="gravity__line display" data-reveal="rise">Industrial designer.</p>
+        <p class="gravity__line display" data-reveal="rise" style="--reveal-delay:120ms">
+          Observes the sky by choice.
+        </p>
+        <p class="gravity__line display" data-reveal="rise" style="--reveal-delay:240ms">
+          Astronomer by character.
+        </p>
+      </div>
+
+      <!-- A field diagram: mass, and what bends around it. -->
+      <div class="gravity__field" data-reveal="settle" aria-hidden="true">
+        <svg viewBox="0 0 240 320" fill="none">
+          <g stroke="var(--rule)" stroke-width="0.5">
+            <path d="M12 40h216" />
+            <path d="M12 96c60 0 60 28 108 28s48-28 108-28" />
+            <path d="M12 160c60 0 60 44 108 44s48-44 108-44" />
+            <path d="M12 224c60 0 60 28 108 28s48-28 108-28" />
+            <path d="M12 280h216" />
+          </g>
+          <path d="M120 150v108" stroke="var(--rule)" stroke-width="0.5" stroke-dasharray="2 4" />
+          <circle cx="120" cy="164" r="4" fill="var(--ink)" fill-opacity="0.5" />
+          <text x="132" y="298" class="gravity__note">FIELD / OBSERVED</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gravity__index {
+    grid-column: 1 / 5;
+    align-self: start;
+  }
+
+  .gravity__head {
+    grid-column: 1 / 5;
+    margin-bottom: var(--s-40);
+  }
+
+  .gravity__head .label {
+    color: var(--ink);
+  }
+
+  /* Text sits in columns 1–5. The right side belongs to the planet. */
+  .gravity__body {
+    grid-column: 1 / 6;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-24);
+  }
+
+  .gravity__line {
+    font-size: clamp(1.5rem, 3vw, 2.75rem);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  .gravity__line:nth-child(2) {
+    color: var(--ink-muted);
+  }
+
+  .gravity__line:nth-child(3) {
+    padding-top: var(--s-16);
+    border-top: var(--hairline) solid var(--rule);
+    margin-top: var(--s-16);
+  }
+
+  .gravity__field {
+    grid-column: 1 / 4;
+    margin-top: var(--s-104);
+    max-width: 240px;
+    --reveal-delay: 320ms;
+  }
+
+  .gravity__field svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .gravity__note {
+    font-family: var(--font-label);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    fill: var(--ink-faint);
+  }
+
+  @media (max-width: 767px) {
+    .gravity__index,
+    .gravity__head,
+    .gravity__body {
+      grid-column: 1 / 7;
+    }
+
+    .gravity__field {
+      grid-column: 1 / 5;
+      margin-top: var(--s-64);
+    }
+  }
+</style>

@@ -1,0 +1,244 @@
+---
+/**
+ * Scene 03 — PERSONAL CONSTELLATION.
+ * Ten stars, placed by hand. Two sizes. No generation, no twinkle.
+ * The empty space is the subject.
+ */
+
+type Star = { x: number; y: number; size: 'lg' | 'sm'; name: string };
+
+const stars: Star[] = [
+  { x: 96, y: 118, size: 'lg', name: 'Curiosity' },
+  { x: 212, y: 58, size: 'sm', name: 'Question' },
+  { x: 268, y: 214, size: 'lg', name: 'Memory' },
+  { x: 150, y: 322, size: 'sm', name: 'Patience' },
+  { x: 372, y: 346, size: 'lg', name: 'Home' },
+  { x: 452, y: 148, size: 'sm', name: 'Drawing' },
+  { x: 556, y: 94, size: 'sm', name: 'Telescope' },
+  { x: 610, y: 258, size: 'lg', name: 'Wonder' },
+  { x: 508, y: 430, size: 'sm', name: 'Laughter' },
+  { x: 676, y: 412, size: 'sm', name: 'Distance' }
+];
+
+/* Edges are authored, not computed. */
+const edges: [number, number][] = [
+  [0, 1],
+  [0, 2],
+  [2, 3],
+  [2, 4],
+  [2, 5],
+  [5, 6],
+  [5, 7],
+  [4, 7],
+  [4, 8],
+  [7, 9]
+];
+---
+
+<section
+  class="constellation scene"
+  id="constellation"
+  data-scene="constellation"
+  aria-labelledby="constellation-title"
+>
+  <div class="shell">
+    <div class="grid">
+      <div class="constellation__index scene__index" data-reveal>
+        <p class="label label--faint">03</p>
+        <span class="rule-tick" aria-hidden="true"></span>
+      </div>
+
+      <header class="constellation__head" data-reveal>
+        <h2 class="label" id="constellation-title">Personal Constellation</h2>
+      </header>
+
+      <p class="constellation__text display" data-reveal="settle">
+        Some connections are measured.<br />
+        <span class="constellation__text-b">Others are felt.</span>
+      </p>
+
+      <figure class="constellation__figure" data-constellation>
+        <svg viewBox="0 0 760 540" fill="none" role="img" aria-labelledby="constellation-alt">
+          <title id="constellation-alt">
+            A sparse constellation of ten stars joined by thin lines.
+          </title>
+
+          <!-- Connections: 0.5px, drawn once. -->
+          <g class="constellation__lines">
+            {
+              edges.map(([a, b], i) => (
+                <line
+                  x1={stars[a].x}
+                  y1={stars[a].y}
+                  x2={stars[b].x}
+                  y2={stars[b].y}
+                  pathLength="1"
+                  style={`--i:${i}`}
+                />
+              ))
+            }
+          </g>
+
+          <!-- Stars: two sizes only. -->
+          <g class="constellation__stars">
+            {
+              stars.map((star, i) => (
+                <g style={`--i:${i}`} class="constellation__star">
+                  <circle
+                    cx={star.x}
+                    cy={star.y}
+                    r={star.size === 'lg' ? 3 : 1.75}
+                    fill={i === 4 ? 'var(--accent)' : 'var(--ink)'}
+                  />
+                  {star.size === 'lg' && (
+                    <circle
+                      cx={star.x}
+                      cy={star.y}
+                      r="10"
+                      stroke="var(--ink)"
+                      stroke-opacity="0.22"
+                      stroke-width="0.5"
+                    />
+                  )}
+                </g>
+              ))
+            }
+          </g>
+
+          <!-- Two quiet annotations. The chart is not explained. -->
+          <g class="constellation__notes">
+            <path d="M372 366v44h-58" stroke="var(--rule)" stroke-width="0.5" />
+            <text x="306" y="424" class="constellation__note">FELT</text>
+            <path d="M96 130v40h44" stroke="var(--rule)" stroke-width="0.5" />
+            <text x="146" y="174" class="constellation__note">MEASURED</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .constellation {
+    padding-block: var(--s-168);
+  }
+
+  .constellation__index {
+    grid-column: 2 / 6;
+    align-self: start;
+  }
+
+  .constellation__head {
+    grid-column: 2 / 6;
+    margin-bottom: var(--s-40);
+  }
+
+  .constellation__head .label {
+    color: var(--ink);
+  }
+
+  .constellation__text {
+    grid-column: 2 / 6;
+    font-size: clamp(1.375rem, 2.1vw, 1.875rem);
+    line-height: 1.35;
+    color: var(--ink);
+  }
+
+  .constellation__text-b {
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+
+  /* The figure sits right and low, leaving a large void at centre-left. */
+  .constellation__figure {
+    grid-column: 7 / 13;
+    margin: var(--s-104) 0 0;
+    align-self: end;
+  }
+
+  .constellation__figure svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .constellation__lines line {
+    stroke: var(--ink);
+    stroke-width: 0.5;
+    stroke-opacity: 0.34;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .constellation__note {
+    font-family: var(--font-label);
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    fill: var(--ink-faint);
+  }
+
+  /* Draw once, on first entry only. -------------------------------------- */
+  :global(.js) .constellation__lines line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  :global(.js) .constellation__star,
+  :global(.js) .constellation__notes {
+    opacity: 0;
+  }
+
+  :global(.js) [data-constellation].is-drawn .constellation__lines line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1100ms var(--ease);
+    transition-delay: calc(240ms + var(--i) * 90ms);
+  }
+
+  :global(.js) [data-constellation].is-drawn .constellation__star {
+    opacity: 1;
+    transition: opacity 700ms var(--ease);
+    transition-delay: calc(120ms + var(--i) * 80ms);
+  }
+
+  :global(.js) [data-constellation].is-drawn .constellation__notes {
+    opacity: 1;
+    transition: opacity 900ms var(--ease);
+    transition-delay: 1400ms;
+  }
+
+  @media (max-width: 1023px) {
+    .constellation__figure {
+      grid-column: 6 / 13;
+      margin-top: var(--s-64);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .constellation__index,
+    .constellation__head,
+    .constellation__text {
+      grid-column: 1 / 7;
+    }
+
+    .constellation__figure {
+      grid-column: 1 / 7;
+      margin-top: var(--s-64);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .constellation__lines line {
+      stroke-dashoffset: 0;
+    }
+
+    :global(.js) .constellation__star,
+    :global(.js) .constellation__notes {
+      opacity: 1;
+    }
+
+    :global(.js) [data-constellation].is-drawn .constellation__lines line,
+    :global(.js) [data-constellation].is-drawn .constellation__star,
+    :global(.js) [data-constellation].is-drawn .constellation__notes {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,146 @@
+---
+/** Scene 01 — ARRIVAL. A discovery has been recorded. */
+---
+
+<section class="arrival scene" id="arrival" data-scene="arrival" aria-labelledby="arrival-title">
+  <div class="shell">
+    <div class="grid arrival__grid">
+      <header class="arrival__eyebrow" data-reveal>
+        <p class="label">Observation Log — 02.08.2026</p>
+        <span class="rule-tick" aria-hidden="true"></span>
+        <p class="label label--faint">Station 01 / Entry 001</p>
+      </header>
+
+      <h1 class="arrival__title display" id="arrival-title" data-reveal="rise">
+        A planet has entered<br />the next orbit.
+      </h1>
+
+      <div class="arrival__designation" data-reveal="settle">
+        <p class="label label--faint">Designation</p>
+        <p class="arrival__name display">Mamalimo</p>
+      </div>
+
+      <p class="arrival__dedication data" data-reveal="settle">For Elham Mirzapour</p>
+
+      <div class="arrival__readout" data-reveal="settle" aria-hidden="true">
+        <span class="data">RA 18<sup>h</sup> 24<sup>m</sup></span>
+        <span class="data">DEC +38° 02′</span>
+        <span class="data">MAG 4.1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .arrival {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--s-104) var(--s-168);
+  }
+
+  .arrival__grid {
+    width: 100%;
+    row-gap: var(--s-40);
+    align-content: center;
+  }
+
+  /* Eyebrow spans the sheet like a document header. */
+  .arrival__eyebrow {
+    grid-column: 2 / 13;
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-24);
+    padding-bottom: var(--s-16);
+    border-bottom: var(--hairline) solid var(--rule);
+    margin-bottom: var(--s-64);
+  }
+
+  .arrival__eyebrow .rule-tick {
+    flex: 1 1 auto;
+    height: var(--hairline);
+    background: var(--rule);
+    transform: translateY(-4px);
+  }
+
+  /* Large type begins at column 2. */
+  .arrival__title {
+    grid-column: 2 / 10;
+    font-size: clamp(2.25rem, 5.4vw, 4.6rem);
+    line-height: 1.08;
+    text-wrap: balance;
+    margin-bottom: var(--s-24);
+  }
+
+  .arrival__designation {
+    grid-column: 2 / 11;
+    margin-top: var(--s-40);
+  }
+
+  .arrival__designation .label {
+    margin-bottom: var(--s-12);
+  }
+
+  .arrival__name {
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 0.94;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  .arrival__dedication {
+    grid-column: 2 / 7;
+    color: var(--ink-muted);
+    padding-top: var(--s-24);
+    border-top: var(--hairline) solid var(--rule);
+  }
+
+  .arrival__readout {
+    grid-column: 9 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+    align-items: flex-end;
+    padding-top: var(--s-24);
+    border-top: var(--hairline) solid var(--rule);
+    color: var(--ink-faint);
+    --reveal-delay: 160ms;
+  }
+
+  .arrival__readout sup {
+    font-size: 0.7em;
+    vertical-align: super;
+  }
+
+  @media (max-width: 767px) {
+    .arrival__eyebrow {
+      grid-column: 1 / 7;
+      flex-wrap: wrap;
+      gap: var(--s-8);
+      margin-bottom: var(--s-40);
+    }
+
+    .arrival__eyebrow .rule-tick {
+      display: none;
+    }
+
+    .arrival__eyebrow .label--faint {
+      width: 100%;
+    }
+
+    .arrival__title,
+    .arrival__designation,
+    .arrival__dedication,
+    .arrival__readout {
+      grid-column: 1 / 7;
+    }
+
+    .arrival__readout {
+      align-items: flex-start;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--s-16);
+      margin-top: var(--s-24);
+    }
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+import '../styles/global.css';
+import Planet from '../components/Planet.astro';
+import Arrival from '../components/Arrival.astro';
+import ObjectData from '../components/ObjectData.astro';
+import Constellation from '../components/Constellation.astro';
+import Gravity from '../components/Gravity.astro';
+import BirthdaySignal from '../components/BirthdaySignal.astro';
+
+const title = 'A Small Planet Named Mamalimo';
+const description =
+  'Observation log — 02.08.2026. A planet has entered the next orbit. For Elham Mirzapour.';
+
+/* Static monochrome grain, generated once at build time as a data URI.
+   Not animated, not interactive. */
+const grain = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="180" height="180" filter="url(#g)"/></svg>`;
+const grainUrl = `url("data:image/svg+xml,${encodeURIComponent(grain)}")`;
+---
+
+<!doctype html>
+<html lang="en" data-planet-stage="arrival" style={`--grain-src:${grainUrl}`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#141619" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Archivo:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap"
+    />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#arrival">Skip to observation log</a>
+
+    <!-- Printed surface: grain, registration marks, sheet frame. -->
+    <div class="surface" aria-hidden="true">
+      <svg class="surface__frame" preserveAspectRatio="none" viewBox="0 0 100 100">
+        <line x1="0" y1="0.6" x2="100" y2="0.6" />
+        <line x1="0" y1="99.4" x2="100" y2="99.4" />
+      </svg>
+
+      <!-- Registration marks, one per corner. -->
+      <svg class="surface__reg surface__reg--tl" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20" stroke="var(--rule)" stroke-width="0.75" />
+        <circle cx="12" cy="12" r="5" stroke="var(--rule)" stroke-width="0.75" fill="none" />
+      </svg>
+      <svg class="surface__reg surface__reg--tr" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20" stroke="var(--rule)" stroke-width="0.75" />
+        <circle cx="12" cy="12" r="5" stroke="var(--rule)" stroke-width="0.75" fill="none" />
+      </svg>
+      <svg class="surface__reg surface__reg--bl" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20" stroke="var(--rule)" stroke-width="0.75" />
+        <circle cx="12" cy="12" r="5" stroke="var(--rule)" stroke-width="0.75" fill="none" />
+      </svg>
+      <svg class="surface__reg surface__reg--br" viewBox="0 0 24 24">
+        <path d="M12 2v20M2 12h20" stroke="var(--rule)" stroke-width="0.75" />
+        <circle cx="12" cy="12" r="5" stroke="var(--rule)" stroke-width="0.75" fill="none" />
+      </svg>
+
+      <div class="surface__grain"></div>
+    </div>
+
+    <div class="guides" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- The only planet in the document. -->
+    <Planet />
+
+    <!-- Running document header, like a plate caption. -->
+    <header class="masthead" aria-hidden="true">
+      <p class="label label--faint">Mamalimo</p>
+      <p class="label label--faint">Obs. 001</p>
+    </header>
+
+    <main class="page">
+      <Arrival />
+      <ObjectData />
+      <Constellation />
+      <Gravity />
+      <BirthdaySignal />
+    </main>
+
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script>
+      import '../scripts/reveal.ts';
+    </script>
+
+    <style>
+      .surface__reg {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        opacity: 0.8;
+      }
+
+      .surface__reg--tl {
+        top: 18px;
+        left: 18px;
+      }
+      .surface__reg--tr {
+        top: 18px;
+        right: 18px;
+      }
+      .surface__reg--bl {
+        bottom: 18px;
+        left: 18px;
+      }
+      .surface__reg--br {
+        bottom: 18px;
+        right: 18px;
+      }
+
+      .masthead {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        width: 100%;
+        max-width: var(--measure);
+        padding: var(--s-24) var(--margin);
+        display: flex;
+        justify-content: space-between;
+        gap: var(--s-24);
+        pointer-events: none;
+        mix-blend-mode: normal;
+      }
+
+      @media (max-width: 767px) {
+        .surface__reg {
+          width: 9px;
+          height: 9px;
+        }
+
+        .surface__reg--tl,
+        .surface__reg--tr {
+          top: 10px;
+        }
+
+        .surface__reg--bl,
+        .surface__reg--br {
+          bottom: 10px;
+        }
+
+        .surface__reg--tl,
+        .surface__reg--bl {
+          left: 8px;
+        }
+
+        .surface__reg--tr,
+        .surface__reg--br {
+          right: 8px;
+        }
+
+        .masthead {
+          padding: var(--s-16) var(--margin);
+        }
+      }
+    </style>
+  </body>
+</html>

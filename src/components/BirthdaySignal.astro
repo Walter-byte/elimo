@@ -1,0 +1,127 @@
+---
+/**
+ * Scene 05 — SIGNAL RECEIVED.
+ * Protocol breaks. The instrument stops observing and a person speaks.
+ * The only centred scene in the document.
+ */
+---
+
+<section class="signal scene" id="signal" data-scene="signal" aria-labelledby="signal-title">
+  <div class="shell">
+    <div class="signal__inner">
+      <header class="signal__head" data-reveal>
+        <span class="signal__dot" aria-hidden="true"></span>
+        <h2 class="label" id="signal-title">Signal Received</h2>
+      </header>
+
+      <p class="signal__greeting display" data-reveal="rise">Happy birthday, Mamalimo.</p>
+
+      <p class="signal__closing display" data-reveal="settle" style="--reveal-delay:200ms">
+        Some planets are not discovered. They are designed<span
+          class="signal__stop"
+          data-final-stop>.</span
+        >
+      </p>
+
+      <footer class="signal__foot" data-reveal="settle" style="--reveal-delay:360ms">
+        <span class="rule-tick" aria-hidden="true"></span>
+        <p class="data signal__signature">from Golkalam — 2026</p>
+        <span class="rule-tick" aria-hidden="true"></span>
+      </footer>
+
+      <p class="label label--faint signal__end" data-reveal="settle" style="--reveal-delay:520ms">
+        End of transmission
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .signal {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: var(--s-168);
+  }
+
+  .signal__inner {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .signal__head {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-8);
+    margin-bottom: var(--s-64);
+  }
+
+  .signal__head .label {
+    color: var(--ink);
+  }
+
+  /* Accent 3 of 4: the carrier light. */
+  .signal__dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .signal__greeting {
+    font-size: clamp(2rem, 6vw, 4rem);
+    line-height: 1.1;
+    text-wrap: balance;
+    margin-bottom: var(--s-40);
+  }
+
+  .signal__closing {
+    font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--ink-muted);
+    text-wrap: balance;
+    max-width: 34ch;
+    margin-inline: auto;
+  }
+
+  /* Accent 4 of 4: the last full stop, where the planet resolves. */
+  .signal__stop {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .signal__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--s-24);
+    margin-top: var(--s-104);
+  }
+
+  .signal__foot .rule-tick {
+    flex: 1 1 auto;
+    height: var(--hairline);
+    background: var(--rule);
+  }
+
+  .signal__signature {
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .signal__end {
+    margin-top: var(--s-40);
+  }
+
+  @media (max-width: 767px) {
+    .signal__foot {
+      gap: var(--s-16);
+    }
+
+    .signal__signature {
+      font-size: 11px;
+    }
+  }
+</style>
